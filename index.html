@@ -1,0 +1,953 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>廉润包供·爱廉季 - 职工廉洁承诺电子墙</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006644',      // 蒙电主绿色
+                        secondary: '#DC2626',    // 党建红
+                        accent: '#004C33',       // 深绿色
+                        light: '#E8F5E9',        // 浅绿色
+                        neutral: '#F8FAF7',      // 浅灰绿色背景
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            }
+            .card-hover {
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 30px rgba(0, 102, 68, 0.12);
+            }
+            .bg-pattern {
+                background-image: 
+                    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23006644' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+                    linear-gradient(to bottom, rgba(248,250,247,0.95) 0%, rgba(248,250,247,1) 100%);
+            }
+            .gradient-overlay {
+                background: linear-gradient(135deg, rgba(0,102,68,0.95) 0%, rgba(0,76,51,0.98) 100%);
+            }
+            .badge {
+                @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-medium;
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-15px); }
+                100% { transform: translateY(0px); }
+            }
+            .animate-fade-in {
+                animation: fadeIn 0.8s ease forwards;
+                opacity: 0;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .bg-texture {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23006644' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+            /* 优化后的头像样式 - 更精致的设计 */
+            .avatar-container {
+                @apply w-full h-full flex items-center justify-center rounded-full relative overflow-hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+            /* 管理部室头像 - 主绿色系，带渐变效果 */
+            .avatar-management {
+                @apply bg-gradient-to-br from-primary to-accent border-2 border-white/30;
+            }
+            /* 专业班组头像 - 蓝色系，带渐变效果 */
+            .avatar-technical {
+                @apply bg-gradient-to-br from-blue-600 to-blue-800 border-2 border-white/30;
+            }
+            /* 供电所头像 - 绿色系，带渐变效果 */
+            .avatar-supply {
+                @apply bg-gradient-to-br from-green-600 to-green-800 border-2 border-white/30;
+            }
+            .avatar-icon {
+                @apply text-2xl md:text-3xl text-white;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            }
+            /* 头像装饰元素 */
+            .avatar-decoration {
+                @apply absolute w-6 h-6 rounded-full bg-white/20 flex items-center justify-center;
+                bottom: -2px;
+                right: -2px;
+            }
+            .avatar-decoration i {
+                @apply text-xs text-white;
+            }
+            /* 数量统计标签样式 */
+            .count-badge {
+                @apply ml-2 bg-white/90 text-primary text-xs px-2 py-0.5 rounded-full font-medium;
+            }
+            /* 绿叶装饰元素样式 */
+            .leaf-decoration {
+                position: absolute;
+                opacity: 0.8;
+                z-index: 0;
+            }
+            .leaf-rotate-1 { transform: rotate(15deg); }
+            .leaf-rotate-2 { transform: rotate(-10deg); }
+            .leaf-rotate-3 { transform: rotate(30deg); }
+            /* 浮动绿叶动画 */
+            .floating-leaf {
+                animation: float 3s ease-in-out infinite;
+                transform-origin: center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral bg-pattern bg-texture min-h-screen font-sans text-gray-800">
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-50 bg-primary/95 backdrop-blur-sm text-white shadow-lg transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <!-- 浮动绿叶图标 - 移除了圆圈和盾牌 -->
+                <div class="w-10 h-10 flex items-center justify-center relative">
+                    <i class="fa fa-leaf text-2xl text-green-300 floating-leaf"></i>
+                </div>
+                <span class="font-bold text-lg md:text-xl tracking-wide">内蒙电力集团包头土右供电公司</span>
+            </div>
+            <button id="shareBtn" class="flex items-center space-x-1 bg-white/20 hover:bg-white/30 px-4 py-1.5 rounded-full transition-all duration-300 transform hover:scale-105">
+                <i class="fa fa-share-alt"></i>
+                <span class="hidden md:inline">分享</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 标题区域 -->
+    <section class="relative py-16 md:py-24 overflow-hidden">
+        <div class="absolute inset-0 gradient-overlay"></div>
+        
+        <!-- 绿叶装饰元素 -->
+        <i class="fa fa-leaf leaf-decoration text-4xl text-green-300" style="top: 10%; left: 5%; animation: float 10s ease-in-out infinite"></i>
+        <i class="fa fa-leaf leaf-decoration text-3xl text-green-200 leaf-rotate-1" style="top: 20%; left: 90%; animation: float 8s ease-in-out infinite 0.5s"></i>
+        <i class="fa fa-leaf leaf-decoration text-5xl text-green-400 leaf-rotate-2" style="top: 70%; left: 10%; animation: float 9s ease-in-out infinite 1s"></i>
+        <i class="fa fa-leaf leaf-decoration text-2xl text-green-300 leaf-rotate-3" style="top: 80%; left: 85%; animation: float 7s ease-in-out infinite 1.5s"></i>
+        
+        <!-- 其他装饰元素 -->
+        <div class="absolute inset-0 overflow-hidden opacity-15">
+            <div class="absolute w-12 h-12 rounded-full bg-primary/30 flex items-center justify-center" style="top: 15%; left: 10%; animation: float 8s ease-in-out infinite">
+                <i class="fa fa-user text-white"></i>
+            </div>
+            <div class="absolute w-12 h-12 rounded-full bg-secondary/30 flex items-center justify-center" style="top: 25%; left: 85%; animation: float 7s ease-in-out infinite 0.5s">
+                <i class="fa fa-balance-scale text-white"></i>
+            </div>
+            <div class="absolute w-10 h-10 rounded-full bg-green-500/30 flex items-center justify-center" style="top: 60%; left: 15%; animation: float 9s ease-in-out infinite 1s">
+                <i class="fa fa-handshake-o text-white"></i>
+            </div>
+            <div class="absolute w-10 h-10 rounded-full bg-primary/30 flex items-center justify-center" style="top: 70%; left: 75%; animation: float 6s ease-in-out infinite 1.5s">
+                <i class="fa fa-shield text-white"></i>
+            </div>
+        </div>
+        
+        <!-- 半透明网格背景 -->
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-block mb-4">
+                    <div class="h-1 w-20 bg-green-300 rounded-full mb-2"></div>
+                    <span class="text-green-300 text-sm uppercase tracking-wider">廉润包供 · 清白做人 · 清正立企 · 清廉为民</span>
+                </div>
+                <h1 class="text-[clamp(2rem,6vw,3.5rem)] font-bold mb-6 text-white text-shadow leading-tight">
+                    廉润包供<span class="text-green-300">&nbsp;·&nbsp;</span>爱廉季
+                </h1>
+                <p class="text-[clamp(1.1rem,3vw,1.5rem)] text-white/90 mb-8 leading-relaxed">
+                    土右供电公司职工廉洁承诺电子墙
+                </p>
+                <div class="inline-flex items-center bg-white/15 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg relative">
+                    <i class="fa fa-leaf text-green-300 absolute -left-3 -top-3 text-lg"></i>
+                    <i class="fa fa-calendar-check-o mr-2 text-green-300"></i>
+                    <span class="text-white font-medium">2025年廉洁主题活动</span>
+                    <i class="fa fa-leaf text-green-300 absolute -right-3 -bottom-3 text-lg"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 波浪底部装饰 -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" class="w-full h-auto fill-neutral">
+                <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,100L1360,100C1280,100,1120,100,960,100C800,100,640,100,480,100C320,100,160,100,80,100L0,100Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 宗旨展示区 -->
+    <section class="py-8 bg-primary/5 my-6 relative overflow-hidden">
+        <i class="fa fa-leaf absolute top-5 left-5 text-green-200 text-xl opacity-50"></i>
+        <i class="fa fa-leaf absolute bottom-5 right-5 text-green-200 text-xl opacity-50 leaf-rotate-1"></i>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center py-6">
+                <h3 class="text-xl md:text-2xl font-bold text-primary inline-flex items-center">
+                    <i class="fa fa-heart text-secondary mr-2"></i>
+                    人民电业为人民
+                </h3>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">坚守初心使命，践行社会责任，提供优质电力服务</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 筛选区域 -->
+    <section class="py-8 relative">
+        <i class="fa fa-leaf absolute top-10 right-10 text-green-100 text-2xl opacity-70 leaf-rotate-2"></i>
+        
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-6">
+                <h2 class="text-[clamp(1.3rem,3vw,1.8rem)] font-bold text-gray-800 mb-2">按岗位分类浏览</h2>
+                <p class="text-gray-600 max-w-xl mx-auto">查看不同岗位职工的廉洁承诺，共同营造风清气正的工作氛围</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-3 justify-center max-w-2xl mx-auto">
+                <button class="filter-btn bg-primary text-white px-5 py-2.5 rounded-full text-sm md:text-base font-medium transition-all duration-300 transform hover:scale-105 shadow-md">
+                    全部岗位 <span class="count-badge">32</span>
+                </button>
+                <button class="filter-btn bg-white text-primary border border-primary px-5 py-2.5 rounded-full text-sm md:text-base font-medium transition-all duration-300 transform hover:scale-105 hover:bg-primary/5 shadow-sm">
+                    管理部室 <span class="count-badge">6</span>
+                </button>
+                <button class="filter-btn bg-white text-primary border border-primary px-5 py-2.5 rounded-full text-sm md:text-base font-medium transition-all duration-300 transform hover:scale-105 hover:bg-primary/5 shadow-sm">
+                    专业班组 <span class="count-badge">12</span>
+                </button>
+                <button class="filter-btn bg-white text-primary border border-primary px-5 py-2.5 rounded-full text-sm md:text-base font-medium transition-all duration-300 transform hover:scale-105 hover:bg-primary/5 shadow-sm">
+                    供电所 <span class="count-badge">14</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 承诺墙主体 -->
+    <section class="py-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="commitmentWall">
+                <!-- 承诺卡片将通过JavaScript动态生成 -->
+            </div>
+
+            <!-- 加载更多按钮 -->
+            <div class="text-center mt-12 relative">
+                <i class="fa fa-leaf absolute -left-6 top-1/2 transform -translate-y-1/2 text-green-200 text-lg"></i>
+                <button id="loadMoreBtn" class="bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 px-8 py-3 rounded-full font-medium flex items-center mx-auto shadow-md transform hover:scale-105">
+                    <span>加载更多承诺</span>
+                    <i class="fa fa-chevron-down ml-2"></i>
+                </button>
+                <i class="fa fa-leaf absolute -right-6 top-1/2 transform -translate-y-1/2 text-green-200 text-lg leaf-rotate-1"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部信息 -->
+    <footer class="bg-primary text-white pt-16 pb-8 relative overflow-hidden">
+        <!-- 绿叶装饰元素 -->
+        <i class="fa fa-leaf absolute top-10 left-10 text-green-300 text-2xl opacity-50 leaf-rotate-1"></i>
+        <i class="fa fa-leaf absolute bottom-10 right-10 text-green-300 text-3xl opacity-50 leaf-rotate-2"></i>
+        
+        <!-- 其他装饰元素 -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute w-12 h-12 rounded-full bg-white/20 flex items-center justify-center" style="top: 10%; left: 5%">
+                <i class="fa fa-shield text-white"></i>
+            </div>
+            <div class="absolute w-10 h-10 rounded-full bg-white/20 flex items-center justify-center" style="top: 30%; left: 90%">
+                <i class="fa fa-users text-white"></i>
+            </div>
+            <div class="absolute w-8 h-8 rounded-full bg-white/20 flex items-center justify-center" style="top: 60%; left: 15%">
+                <i class="fa fa-handshake-o text-white"></i>
+            </div>
+            <div class="absolute w-12 h-12 rounded-full bg-white/20 flex items-center justify-center" style="top: 80%; left: 85%">
+                <i class="fa fa-heart text-white"></i>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-10">
+                <div class="flex items-center justify-center mb-6">
+                    <!-- 底部也使用浮动绿叶图标 -->
+                    <div class="w-12 h-12 flex items-center justify-center mr-3 relative">
+                        <i class="fa fa-leaf text-2xl text-green-300 floating-leaf"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">内蒙古电力集团包头土右供电公司</h3>
+                </div>
+                <p class="text-white/80 text-lg max-w-md mx-auto mb-8">廉润包供·爱廉季 系列活动</p>
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8 text-white/80">
+                    <a href="#" class="hover:text-green-300 transition-colors duration-300 flex items-center">
+                        <i class="fa fa-info-circle mr-2"></i>关于活动
+                    </a>
+                    <a href="#" class="hover:text-green-300 transition-colors duration-300 flex items-center">
+                        <i class="fa fa-phone mr-2"></i>联系我们
+                    </a>
+                    <a href="#" class="hover:text-green-300 transition-colors duration-300 flex items-center">
+                        <i class="fa fa-shield mr-2"></i>隐私政策
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 pt-8 mt-8 text-center text-white/60 text-sm">
+                <p>© 2025 内蒙古电力集团包头土右供电公司 版权所有&nbsp;</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 承诺书详情模态框 -->
+    <div id="commitmentModal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl max-w-md w-full mx-4 max-h-[85vh] overflow-y-auto transform transition-all duration-400 scale-95 opacity-0 relative" id="modalContentWrapper">
+            <i class="fa fa-leaf absolute top-4 right-4 text-green-200 text-xl z-10"></i>
+            
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-primary" id="modalTitle">廉洁微承诺</h3>
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-xl transition-colors">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="text-center mb-8">
+                    <div class="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4" id="modalAvatarContainer">
+                        <!-- 动态生成的头像 -->
+                    </div>
+                    <h4 id="modalName" class="font-bold text-xl">姓名</h4>
+                    <span class="badge bg-primary/10 text-primary mt-3 inline-block" id="modalDepartment">部门</span>
+                </div>
+                
+                <div class="bg-light p-6 rounded-xl mb-6 relative">
+                    <i class="fa fa-quote-left text-primary/20 text-3xl absolute -top-2 -left-2"></i>
+                    <p id="modalContent" class="text-center text-lg md:text-xl italic text-gray-700 relative z-10">严守纪律，廉洁奉。</p>
+                    <i class="fa fa-quote-right text-primary/20 text-3xl absolute -bottom-2 -right-2"></i>
+                </div>
+                
+                <div class="flex justify-end items-center pt-4 border-t border-gray-100">
+                    <button id="praiseBtn" class="flex items-center bg-secondary/10 text-secondary hover:bg-secondary hover:text-white px-4 py-2 rounded-full transition-all duration-300 transform hover:scale-105">
+                        <i class="fa fa-thumbs-up mr-2"></i>
+                        <span id="modalPraise">点赞</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 生成2025年9月8日至15日的随机日期
+            function getRandomDate() {
+                const start = new Date(2025, 8, 8); // 9月8日
+                const end = new Date(2025, 8, 15); // 9月15日
+                const randomTime = start.getTime() + Math.random() * (end.getTime() - start.getTime());
+                const date = new Date(randomTime);
+                return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+            }
+
+            // 获取优化风格的头像信息 - 根据岗位类型
+            function getAvatarInfo(department) {
+                // 判断部门类型
+                let type, iconClass, colorClass, decorationIcon;
+                
+                // 管理部室 - 主绿色系渐变，带管理相关图标
+                if (['综合管理室', '党群管理室', '安全监督室', '生产技术室', '市场营销室', '计划工程室'].includes(department)) {
+                    type = 'management';
+                    colorClass = 'avatar-management';
+                    // 管理类图标
+                    const icons = [
+                        { icon: 'fa-user-circle', decoration: 'fa-star' },
+                        { icon: 'fa-briefcase', decoration: 'fa-check' },
+                        { icon: 'fa-cogs', decoration: 'fa-star' },
+                        { icon: 'fa-sitemap', decoration: 'fa-check' },
+                        { icon: 'fa-tasks', decoration: 'fa-star' },
+                        { icon: 'fa-bar-chart', decoration: 'fa-check' },
+                        { icon: 'fa-shield', decoration: 'fa-star' },
+                        { icon: 'fa-leaf', decoration: 'fa-check' }
+                    ];
+                    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                    iconClass = randomIcon.icon;
+                    decorationIcon = randomIcon.decoration;
+                } 
+                // 专业班组 - 蓝色系渐变，带技术相关图标
+                else if (['用电检查班', '低压运维班', '土右营业站', '信息通信班', '调控班（二级）', '输电运检班', 
+                          '变电修试班', '35KV运维站', '配电带电班', '配电自动化班', '配电运检班', '配电急修班'].includes(department)) {
+                    type = 'technical';
+                    colorClass = 'avatar-technical';
+                    // 技术类图标
+                    const icons = [
+                        { icon: 'fa-wrench', decoration: 'fa-bolt' },
+                        { icon: 'fa-cog', decoration: 'fa-bolt' },
+                        { icon: 'fa-plug', decoration: 'fa-check' },
+                        { icon: 'fa-server', decoration: 'fa-bolt' },
+                        { icon: 'fa-line-chart', decoration: 'fa-check' },
+                        { icon: 'fa-area-chart', decoration: 'fa-bolt' },
+                        { icon: 'fa-database', decoration: 'fa-check' },
+                        { icon: 'fa-leaf', decoration: 'fa-bolt' }
+                    ];
+                    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                    iconClass = randomIcon.icon;
+                    decorationIcon = randomIcon.decoration;
+                } 
+                // 供电所 - 绿色系渐变，带服务相关图标
+                else {
+                    type = 'supply';
+                    colorClass = 'avatar-supply';
+                    // 供电所类图标
+                    const icons = [
+                        { icon: 'fa-home', decoration: 'fa-heart' },
+                        { icon: 'fa-building', decoration: 'fa-heart' },
+                        { icon: 'fa-power-off', decoration: 'fa-check' },
+                        { icon: 'fa-battery-full', decoration: 'fa-heart' },
+                        { icon: 'fa-map-marker', decoration: 'fa-check' },
+                        { icon: 'fa-users', decoration: 'fa-heart' },
+                        { icon: 'fa-handshake-o', decoration: 'fa-check' },
+                        { icon: 'fa-leaf', decoration: 'fa-heart' }
+                    ];
+                    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                    iconClass = randomIcon.icon;
+                    decorationIcon = randomIcon.decoration;
+                }
+                
+                return {
+                    type,
+                    icon: iconClass,
+                    color: colorClass,
+                    // 生成优化后的头像HTML
+                    html: `<div class="avatar-container ${colorClass}">
+                            <i class="fa ${iconClass} avatar-icon"></i>
+                            <div class="avatar-decoration">
+                                <i class="fa ${decorationIcon}"></i>
+                            </div>
+                          </div>`
+                };
+            }
+
+            // 模拟数据 - 廉洁承诺
+            const commitments = [
+                // 管理部室人员
+                {
+                    id: 1,
+                    name: "李雪峰",
+                    department: "综合管理室",
+                    content: "心正则廉，行正则刚，做好综合协调服务工作，自觉接受群众监督。",
+                    date: getRandomDate(),
+                    praise: 28
+                },
+                {
+                    id: 2,
+                    name: "李晓宝",
+                    department: "党群管理室",
+                    content: "党建引廉，业务守洁，自律笃行，清风扬帆。",
+                    date: getRandomDate(),
+                    praise: 35
+                },
+                {
+                    id: 3,
+                    name: "吕玉祥",
+                    department: "安全监督室",
+                    content: "红线不碰守安全，底线不越葆清廉。",
+                    date: getRandomDate(),
+                    praise: 22
+                },
+                {
+                    id: 4,
+                    name: "孙志刚",
+                    department: "生产技术室",
+                    content: "坚持技术引领，廉洁从业，提升生产管理水平，杜绝技术腐败。",
+                    date: getRandomDate(),
+                    praise: 41
+                },
+                {
+                    id: 5,
+                    name: "王宇鑫",
+                    department: "市场营销室",
+                    content: "规范营销服务，廉洁自律，维护客户合法权益，树立良好企业形象。",
+                    date: getRandomDate(),
+                    praise: 33
+                },
+                {
+                    id: 6,
+                    name: "全体",
+                    department: "计划工程室",
+                    content: "严格工程管理，规范流程，杜绝腐败行为，确保工程质量与廉洁双达标。",
+                    date: getRandomDate(),
+                    praise: 27
+                },
+                // 专业班组人员
+                {
+                    id: 7,
+                    name: "周炎",
+                    department: "用电检查班",
+                    content: "守电检职责初心，筑廉洁供电防线。",
+                    date: getRandomDate(),
+                    praise: 18
+                },
+                {
+                    id: 8,
+                    name: "包智峰",
+                    department: "低压运维班",
+                    content: "恪守计量公正，拒腐防变自律。",
+                    date: getRandomDate(),
+                    praise: 24
+                },
+                {
+                    id: 9,
+                    name: "王慧",
+                    department: "土右营业站",
+                    content: "热情服务，廉洁从业，规范收费流程，保障客户正当权益。",
+                    date: getRandomDate(),
+                    praise: 31
+                },
+                {
+                    id: 10,
+                    name: "王飞",
+                    department: "信息通信班",
+                    content: "保障信息系统安全，严守保密纪律，廉洁自律，杜绝数据泄露。",
+                    date: getRandomDate(),
+                    praise: 22
+                },
+                {
+                    id: 11,
+                    name: "康厚峰",
+                    department: "调控班（二级）",
+                    content: "调度为公守初心，廉洁从业担使命。",
+                    date: getRandomDate(),
+                    praise: 29
+                },
+                {
+                    id: 12,
+                    name: "云超华",
+                    department: "输电运检班",
+                    content: "杆塔根基稳，廉洁底线牢。",
+                    date: getRandomDate(),
+                    praise: 25
+                },
+                {
+                    id: 13,
+                    name: "郭磊",
+                    department: "变电修试班",
+                    content: "严守检修规程，不搞“人情工程”，确保检修质量零水分。。",
+                    date: getRandomDate(),
+                    praise: 20
+                },
+                {
+                    id: 14,
+                    name: "韩占庭",
+                    department: "35KV运维站",
+                    content: "严格执行值班制度，保障变电站安全运行，廉洁自律作表率。",
+                    date: getRandomDate(),
+                    praise: 33
+                },
+                {
+                    id: 15,
+                    name: "高银峰",
+                    department: "配电带电班",
+                    content: "带电运维守初心，廉洁从业拒微腐。",
+                    date: getRandomDate(),
+                    praise: 19
+                },
+                {
+                    id: 16,
+                    name: "李杰",
+                    department: "配电自动化班",
+                    content: "保障自动化系统稳定，廉洁自律，不利用技术之便谋取私利。",
+                    date: getRandomDate(),
+                    praise: 27
+                },
+                {
+                    id: 17,
+                    name: "胡志良",
+                    department: "配电运检班",
+                    content: "精心运维，及时抢修，廉洁奉公，服务群众用电需求。",
+                    date: getRandomDate(),
+                    praise: 30
+                },
+                {
+                    id: 18,
+                    name: "郭建清",
+                    department: "配电急修班",
+                    content: "快速响应，高效抢修，廉洁服务。",
+                    date: getRandomDate(),
+                    praise: 36
+                }
+            ];
+
+            // 供电所人员数据
+            const supplyCommitments = [
+                {
+                    id: 19,
+                    name: "段虎生",
+                    department: "新区供电所",
+                    content: "遵章守纪管线路，清白廉洁送光明。",
+                    date: getRandomDate(),
+                    praise: 28
+                },
+                {
+                    id: 20,
+                    name: "李宇春",
+                    department: "吴坝供电所",
+                    content: "办电不徇私，收费守清廉，服务守初心。",
+                    date: getRandomDate(),
+                    praise: 32
+                },
+                {
+                    id: 21,
+                    name: "金伟",
+                    department: "萨拉齐供电所",
+                    content: "规范用电管理，廉洁自律，全心全意为居民服务。",
+                    date: getRandomDate(),
+                    praise: 29
+                },
+                {
+                    id: 22,
+                    name: "王峰",
+                    department: "大城西供电所",
+                    content: "保障电力畅通，廉洁从业，接受群众监督。",
+                    date: getRandomDate(),
+                    praise: 25
+                },
+                {
+                    id: 23,
+                    name: "周茂盛",
+                    department: "沟门供电所",
+                    content: "坚持廉洁供电，优化服务流程，为地区发展提供电力保障。",
+                    date: getRandomDate(),
+                    praise: 31
+                },
+                {
+                    id: 24,
+                    name: "张耀伟",
+                    department: "小召子供电所",
+                    content: "恪守职业道德，廉洁奉公，确保用电安全。",
+                    date: getRandomDate(),
+                    praise: 27
+                },
+                {
+                    id: 25,
+                    name: "陈忠峰",
+                    department: "海子供电所",
+                    content: "清风护航电网，廉洁点亮万家。",
+                    date: getRandomDate(),
+                    praise: 24
+                },
+                {
+                    id: 26,
+                    name: "张建平",
+                    department: "党三尧供电所",
+                    content: "严守廉洁底线，提升服务质量，满足客户用电需求。",
+                    date: getRandomDate(),
+                    praise: 26
+                },
+                {
+                    id: 27,
+                    name: "张卫东",
+                    department: "美岱供电所",
+                    content: "廉洁服务美岱，规范操作流程，确保供电安全。",
+                    date: getRandomDate(),
+                    praise: 30
+                },
+                {
+                    id: 28,
+                    name: "王国强",
+                    department: "团结供电所",
+                    content: "清风拂面，初心不染，履职尽责守清廉。",
+                    date: getRandomDate(),
+                    praise: 28
+                },
+                {
+                    id: 29,
+                    name: "王志刚",
+                    department: "将军尧供电所",
+                    content: "遵章办事不徇私，阳光服务守光明，清廉履职保供电。",
+                    date: getRandomDate(),
+                    praise: 23
+                },
+                {
+                    id: 30,
+                    name: "吕瑞祥",
+                    department: "毛岱供电所",
+                    content: "恪尽职守，清正廉洁，阳光业扩，服务民生。",
+                    date: getRandomDate(),
+                    praise: 25
+                },
+                {
+                    id: 31,
+                    name: "左中明",
+                    department: "双龙供电所",
+                    content: "恪守服务准则，维护电力服务公信力。",
+                    date: getRandomDate(),
+                    praise: 29
+                },
+                {
+                    id: 32,
+                    name: "靳爱东",
+                    department: "九峰供电所",
+                    content: "保障电力供应，廉洁自律，接受社会监督。",
+                    date: getRandomDate(),
+                    praise: 33
+                }
+            ];
+
+            // 合并所有数据
+            const allCommitments = [...commitments, ...supplyCommitments];
+
+            // DOM元素
+            const commitmentWall = document.getElementById('commitmentWall');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const commitmentModal = document.getElementById('commitmentModal');
+            const modalContentWrapper = document.getElementById('modalContentWrapper');
+            const closeModal = document.getElementById('closeModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalAvatarContainer = document.getElementById('modalAvatarContainer');
+            const modalName = document.getElementById('modalName');
+            const modalContent = document.getElementById('modalContent');
+            const modalDepartment = document.getElementById('modalDepartment');
+            const praiseBtn = document.getElementById('praiseBtn');
+            const modalPraise = document.getElementById('modalPraise');
+            const shareBtn = document.getElementById('shareBtn');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            // 当前显示的承诺数据
+            let displayedCommitments = [...allCommitments];
+            let isLoadingMore = false;
+            let animationDelay = 0.1;
+
+            // 渲染承诺卡片
+            function renderCommitments(commitmentsToRender) {
+                commitmentWall.innerHTML = '';
+                animationDelay = 0.1;
+                
+                commitmentsToRender.forEach(commitment => {
+                    // 获取优化后的头像信息
+                    const avatarInfo = getAvatarInfo(commitment.department);
+                    
+                    const card = document.createElement('div');
+                    card.className = 'bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg overflow-hidden card-hover animate-fade-in border border-gray-100 relative';
+                    // 随机添加绿叶装饰到部分卡片
+                    if (Math.random() > 0.7) {
+                        card.innerHTML += `<i class="fa fa-leaf absolute top-3 right-3 text-green-100 text-sm opacity-70"></i>`;
+                    }
+                    card.style.animationDelay = `${animationDelay}s`;
+                    animationDelay += 0.15;
+                    
+                    card.innerHTML += `
+                        <div class="p-6">
+                            <div class="flex items-center mb-5">
+                                <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+                                    ${avatarInfo.html}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">${commitment.name}</h3>
+                                    <span class="badge bg-primary/10 text-primary">${commitment.department}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-light p-5 rounded-xl mb-5 relative">
+                                <i class="fa fa-quote-left text-primary/10 absolute top-2 left-2"></i>
+                                <p class="text-center italic text-gray-700 relative z-10">"${commitment.content}"</p>
+                            </div>
+                            
+                            <div class="flex justify-end">
+                                <button class="praise-btn flex items-center bg-secondary/10 text-secondary hover:bg-secondary hover:text-white px-4 py-2 rounded-full transition-all duration-300 transform hover:scale-105" data-id="${commitment.id}">
+                                    <i class="fa fa-thumbs-up mr-2"></i>
+                                    <span>${commitment.praise}</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    commitmentWall.appendChild(card);
+                    
+                    // 添加点击事件
+                    card.addEventListener('click', (e) => {
+                        // 如果点击的是点赞按钮，不打开模态框
+                        if (!e.target.closest('.praise-btn')) {
+                            openModal(commitment);
+                        }
+                    });
+                    
+                    // 点赞按钮事件
+                    const praiseBtn = card.querySelector('.praise-btn');
+                    praiseBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        handlePraise(commitment.id);
+                    });
+                });
+            }
+
+            // 打开模态框
+            function openModal(commitment) {
+                // 获取优化后的头像信息
+                const avatarInfo = getAvatarInfo(commitment.department);
+                
+                modalTitle.textContent = `${commitment.department} 廉洁微承诺`;
+                modalAvatarContainer.innerHTML = avatarInfo.html;
+                modalName.textContent = commitment.name;
+                modalContent.textContent = commitment.content;
+                modalDepartment.textContent = commitment.department;
+                modalPraise.textContent = `点赞(${commitment.praise})`;
+                
+                // 存储当前承诺ID到点赞按钮
+                praiseBtn.setAttribute('data-id', commitment.id);
+                
+                // 显示模态框并添加动画
+                commitmentModal.classList.remove('hidden');
+                setTimeout(() => {
+                    commitmentModal.classList.add('opacity-100');
+                    modalContentWrapper.classList.remove('scale-95', 'opacity-0');
+                    modalContentWrapper.classList.add('scale-100', 'opacity-100');
+                }, 50);
+                
+                // 禁止背景滚动
+                document.body.style.overflow = 'hidden';
+            }
+
+            // 关闭模态框
+            function closeModalFunc() {
+                commitmentModal.classList.remove('opacity-100');
+                modalContentWrapper.classList.remove('scale-100', 'opacity-100');
+                modalContentWrapper.classList.add('scale-95', 'opacity-0');
+                
+                setTimeout(() => {
+                    commitmentModal.classList.add('hidden');
+                    // 允许背景滚动
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+
+            // 处理点赞
+            function handlePraise(id) {
+                // 查找对应的承诺
+                const commitment = displayedCommitments.find(c => c.id === id);
+                if (commitment) {
+                    commitment.praise += 1;
+                    
+                    // 添加点赞动画效果
+                    const praiseBtn = document.querySelector(`.praise-btn[data-id="${id}"]`);
+                    if (praiseBtn) {
+                        praiseBtn.classList.add('bg-secondary', 'text-white');
+                        setTimeout(() => praiseBtn.classList.remove('bg-secondary', 'text-white'), 300);
+                    }
+                    
+                    // 更新显示
+                    renderCommitments(displayedCommitments);
+                    
+                    // 如果模态框是打开的，更新模态框中的点赞数
+                    if (!commitmentModal.classList.contains('hidden')) {
+                        modalPraise.textContent = `点赞(${commitment.praise})`;
+                    }
+                }
+            }
+
+            // 加载更多
+            function loadMore() {
+                // 所有数据都已加载，隐藏按钮
+                loadMoreBtn.classList.add('hidden');
+            }
+
+            // 筛选承诺
+            function filterCommitments(category) {
+                if (category.includes('全部岗位')) {
+                    displayedCommitments = [...allCommitments];
+                } else if (category.includes('专业班组')) {
+                    // 筛选出专业班组的承诺
+                    displayedCommitments = commitments.filter(c => 
+                        ['用电检查班', '低压运维班', '土右营业站', '信息通信班', 
+                         '调控班（二级）', '输电运检班', '变电修试班', '35KV运维站',
+                         '配电带电班', '配电自动化班', '配电运检班', '配电急修班'].includes(c.department)
+                    );
+                } else if (category.includes('管理部室')) {
+                    // 筛选出管理部室的承诺
+                    displayedCommitments = commitments.filter(c => 
+                        ['综合管理室', '党群管理室', '安全监督室', '生产技术室', 
+                         '市场营销室', '计划工程室'].includes(c.department)
+                    );
+                } else if (category.includes('供电所')) {
+                    // 筛选出供电所的承诺
+                    displayedCommitments = [...supplyCommitments];
+                }
+                
+                // 重置动画延迟并重新渲染
+                animationDelay = 0.1;
+                renderCommitments(displayedCommitments);
+                
+                // 更新筛选按钮样式
+                filterBtns.forEach(btn => {
+                    if (btn.textContent.includes(category.split('<')[0].trim())) {
+                        btn.classList.remove('bg-white', 'text-primary', 'border', 'border-primary', 'hover:bg-primary/5', 'shadow-sm');
+                        btn.classList.add('bg-primary', 'text-white', 'shadow-md');
+                    } else {
+                        btn.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                        btn.classList.add('bg-white', 'text-primary', 'border', 'border-primary', 'hover:bg-primary/5', 'shadow-sm');
+                    }
+                });
+                
+                // 滚动到承诺墙顶部
+                commitmentWall.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // 分享功能
+            function handleShare() {
+                // 模拟分享功能
+                const shareBtn = document.getElementById('shareBtn');
+                const originalText = shareBtn.innerHTML;
+                
+                shareBtn.innerHTML = '<i class="fa fa-check mr-2"></i><span>已分享</span>';
+                shareBtn.classList.add('bg-green-600');
+                
+                setTimeout(() => {
+                    shareBtn.innerHTML = originalText;
+                    shareBtn.classList.remove('bg-green-600');
+                }, 2000);
+            }
+
+            // 滚动效果 - 导航栏样式变化
+            function handleScroll() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 80) {
+                    header.classList.add('py-2', 'shadow-xl');
+                    header.classList.remove('py-3', 'shadow-lg');
+                } else {
+                    header.classList.add('py-3', 'shadow-lg');
+                    header.classList.remove('py-2', 'shadow-xl');
+                }
+            }
+
+            // 事件监听
+            closeModal.addEventListener('click', closeModalFunc);
+            loadMoreBtn.addEventListener('click', loadMore);
+            praiseBtn.addEventListener('click', () => {
+                const id = parseInt(praiseBtn.getAttribute('data-id'));
+                handlePraise(id);
+            });
+            shareBtn.addEventListener('click', handleShare);
+            window.addEventListener('scroll', handleScroll);
+            
+            // 筛选按钮事件
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterCommitments(btn.textContent.trim());
+                });
+            });
+
+            // 点击模态框背景关闭模态框
+            commitmentModal.addEventListener('click', (e) => {
+                if (e.target === commitmentModal) {
+                    closeModalFunc();
+                }
+            });
+
+            // 初始化页面
+            renderCommitments(displayedCommitments);
+        });
+    </script>
+
+    </body></html>
